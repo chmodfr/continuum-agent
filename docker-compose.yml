@@ -1,0 +1,25 @@
+﻿version: "3.8"
+
+services:
+  agent:
+    build: .
+    container_name: continuum-agent
+    ports:
+      - "8001:8001"
+    volumes:
+      - ./src:/app/src
+      - ./input:/app/input
+      - ./output:/app/output
+      - ./models:/app/models
+    environment:
+      - HOST=0.0.0.0
+      - PORT=8001
+      - SERVER_URL=http://host.docker.internal:8000
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    restart: unless-stopped
